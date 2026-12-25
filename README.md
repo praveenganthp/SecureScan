@@ -162,7 +162,7 @@ docker compose up --build -d
 docker compose exec backend alembic upgrade head
 ```
 
-Services defined in [docker-compose.yml](file:///home/developer/Desktop/appscan/docker-compose.yml): `postgres`, `redis`, `zap` (`ghcr.io/zaproxy/zaproxy:2.17.1`), `backend`, `worker`, and `frontend`.
+Services defined in [docker-compose.yml](docker-compose.yml): `postgres`, `redis`, `zap` (`ghcr.io/zaproxy/zaproxy:2.17.1`), `backend`, `worker`, and `frontend`.
 
 ---
 
@@ -171,8 +171,7 @@ Services defined in [docker-compose.yml](file:///home/developer/Desktop/appscan/
 ```bash
 # Backend integration, security, ZAP 2.17.1, Semgrep/SCA, and staging pilot tests:
 cd backend
-PYTHONPATH=/home/developer/Desktop/appscan/backend:/home/developer/Desktop/appscan \
-  .venv/bin/pytest -v app/tests/
+PYTHONPATH="$(pwd):$(cd .. && pwd)" .venv/bin/pytest -v app/tests/
 
 # Frontend unit tests & TypeScript production build:
 cd frontend
@@ -187,4 +186,4 @@ npm run build
 - **Authorized Targets Only**: Never run SecureScan against third-party systems without explicit written authorization. Target validation enforces SSRF protection and scope constraints by default.
 - **No Destructive / Abuse Testing**: Password brute-forcing, DoS checks, destructive state-mutating payloads, and MFA/CAPTCHA bypasses are intentionally excluded.
 - **Automated Assessment Scope**: Automated findings and OWASP ASVS / WSTG / API Top 10 coverage mappings do not constitute formal penetration testing clearance or compliance certification; manual assessor validation remains necessary for business logic and contextual authorization checks.
-- **Known Operational Notes**: Automated cron scheduling (`ScheduledScan`) exposes CRUD and manual trigger APIs and requires running a `celery beat` scheduler in production for timed polling; live Docker Compose runtime and external SMTP delivery depend on host Docker and SMTP relay configuration. Detailed notes are in [docs/phase7_engineering_report.md](file:///home/developer/Desktop/appscan/docs/phase7_engineering_report.md).
+- **Known Operational Notes**: Automated cron scheduling (`ScheduledScan`) exposes CRUD and manual trigger APIs and requires running a `celery beat` scheduler in production for timed polling; live Docker Compose runtime and external SMTP delivery depend on host Docker and SMTP relay configuration. Detailed notes are in [docs/phase7_engineering_report.md](docs/phase7_engineering_report.md).
