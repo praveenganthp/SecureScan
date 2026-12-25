@@ -1,0 +1,75 @@
+rules:
+  - id: securescan.python.subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: "Subprocess called with shell=True risks OS command injection if arguments are influenced by untrusted input."
+    metadata:
+      cwe: ["CWE-78"]
+      owasp: ["A03:2021 - Injection"]
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+
+  - id: securescan.python.dynamic-eval-exec
+    languages: [python]
+    severity: ERROR
+    message: "Dynamic code execution via eval() or exec() can lead to arbitrary code execution."
+    metadata:
+      cwe: ["CWE-95"]
+      owasp: ["A03:2021 - Injection"]
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+
+  - id: securescan.python.unsafe-yaml-load
+    languages: [python]
+    severity: ERROR
+    message: "yaml.load() without SafeLoader can deserialize arbitrary Python objects."
+    metadata:
+      cwe: ["CWE-502"]
+      owasp: ["A08:2021 - Software and Data Integrity Failures"]
+    patterns:
+      - pattern: yaml.load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.SafeLoader, ...)
+      - pattern-not: yaml.load(..., Loader=yaml.CSafeLoader, ...)
+
+  - id: securescan.python.pickle-deserialization
+    languages: [python]
+    severity: ERROR
+    message: "Untrusted pickle deserialization can execute arbitrary code."
+    metadata:
+      cwe: ["CWE-502"]
+      owasp: ["A08:2021 - Software and Data Integrity Failures"]
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+
+  - id: securescan.python.sql-string-formatting
+    languages: [python]
+    severity: ERROR
+    message: "SQL query constructed with string formatting/concatenation risks SQL injection; use parameterized queries."
+    metadata:
+      cwe: ["CWE-89"]
+      owasp: ["A03:2021 - Injection"]
+    pattern-either:
+      - pattern: $CURSOR.execute(f"...", ...)
+      - pattern: $CURSOR.execute("..." + $VAR, ...)
+      - pattern: $CURSOR.execute("..." % $VAR, ...)
+
+  - id: securescan.js.dangerously-set-inner-html
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Direct DOM HTML assignment or dangerouslySetInnerHTML can introduce Cross-Site Scripting (XSS) if HTML is not sanitized."
+    metadata:
+      cwe: ["CWE-79"]
+      owasp: ["A03:2021 - Injection"]
+    pattern-either:
+      - pattern: '$EL.innerHTML = $X'
+      - pattern-regex: 'dangerouslySetInnerHTML\s*=\s*\{\{'
+
+  - id: securescan.generic.hardcoded-aws-key
+    languages: [python, javascript, typescript]
+    severity: ERROR
+    message: "Hardcoded AWS Access Key ID detected in source code."
+    metadata:
+      cwe: ["CWE-798"]
+      owasp: ["A07:2021 - Identification and Authentication Failures"]
+    pattern-regex: '\bAKIA[0-9A-Z]{16}\b'

@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+:root {
+  /* Frostline Light Palette */
+  --bg-app: #F4F8FC;
+  --bg-surface: #FFFFFF;
+  --bg-secondary: #EDF3F9;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #EDF3F9;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+
+  --text-primary: #142033;
+  --text-secondary: #66778C;
+  --text-muted: #8B9BB0;
+
+  --border-color: #DFE8F1;
+  --border-strong: #C9D7E6;
+  --border-frost: #B9D8F7;
+
+  --accent-primary: #3563D9;
+  --accent-primary-hover: #2851BD;
+  --accent-ice: #82B7E8;
+  --accent-frost: #DCEEFF;
+  --accent-soft: rgba(53, 99, 217, 0.09);
+  --accent-secondary: #66778C;
+
+  /* Frost & Atmospheric Shadows */
+  --shadow-card: 0 1px 2px rgba(20, 32, 51, 0.04), 0 1px 3px rgba(53, 99, 217, 0.03);
+  --shadow-card-hover: 0 6px 18px rgba(20, 32, 51, 0.06), 0 2px 6px rgba(130, 183, 232, 0.14);
+  --shadow-frost: 0 8px 28px rgba(53, 99, 217, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-frost-hover: 0 12px 34px rgba(53, 99, 217, 0.14), 0 0 0 1px rgba(130, 183, 232, 0.45);
+  --frost-glow: rgba(130, 183, 232, 0.22);
+  --frost-snow-fill: #FFFFFF;
+  --frost-crystal-stroke: rgba(130, 183, 232, 0.65);
+
+  /* Severity & Status Semantics */
+  --sev-critical: #A52D37;
+  --sev-critical-bg: #FDF2F3;
+  --sev-critical-border: #F5C6CA;
+  --sev-high: #CF424C;
+  --sev-high-bg: #FEF4F4;
+  --sev-high-border: #F8CFD2;
+  --sev-medium: #C58B24;
+  --sev-medium-bg: #FCF8EE;
+  --sev-medium-border: #F2DFB4;
+  --sev-low: #3563D9;
+  --sev-low-bg: #EEF4FD;
+  --sev-low-border: #C8DDFB;
+  --sev-info: #66778C;
+  --sev-info-bg: #F1F5FA;
+  --sev-info-border: #D9E2EC;
+
+  --status-success: #15966A;
+  --status-success-bg: #ECF8F3;
+  --status-success-border: #BCE7D7;
+  --status-warning: #C58B24;
+  --status-danger: #CF424C;
+  --chart-grid: #E4ECF4;
+}
+
+.dark {
+  /* Frostline Midnight Winter Palette */
+  --bg-app: #091321;
+  --bg-surface: #111E30;
+  --bg-secondary: #15263A;
+  --bg-elevated: #192D43;
+  --bg-subtle: #15263A;
+  --bg-glass: rgba(17, 30, 48, 0.84);
+
+  --text-primary: #ECF4FC;
+  --text-secondary: #9AADC2;
+  --text-muted: #6C829B;
+
+  --border-color: #263B52;
+  --border-strong: #324C69;
+  --border-frost: #456D96;
+
+  --accent-primary: #82B7E8;
+  --accent-primary-hover: #9AC9F2;
+  --accent-ice: #82B7E8;
+  --accent-frost: #B9DFFF;
+  --accent-soft: rgba(130, 183, 232, 0.14);
+  --accent-secondary: #9AADC2;
+
+  --shadow-card: 0 1px 3px rgba(3, 8, 16, 0.4);
+  --shadow-card-hover: 0 8px 24px rgba(3, 8, 16, 0.55), 0 0 0 1px rgba(130, 183, 232, 0.18);
+  --shadow-frost: 0 10px 32px rgba(3, 10, 20, 0.55), inset 0 1px 0 rgba(185, 223, 255, 0.14);
+  --shadow-frost-hover: 0 14px 38px rgba(3, 10, 20, 0.65), 0 0 0 1px rgba(185, 223, 255, 0.34);
+  --frost-glow: rgba(130, 183, 232, 0.16);
+  --frost-snow-fill: #DCEEFF;
+  --frost-crystal-stroke: rgba(185, 223, 255, 0.5);
+
+  --sev-critical: #F27D86;
+  --sev-critical-bg: rgba(165, 45, 55, 0.22);
+  --sev-critical-border: rgba(242, 125, 134, 0.35);
+  --sev-high: #F58F96;
+  --sev-high-bg: rgba(207, 66, 76, 0.18);
+  --sev-high-border: rgba(245, 143, 150, 0.32);
+  --sev-medium: #E8B85D;
+  --sev-medium-bg: rgba(197, 139, 36, 0.18);
+  --sev-medium-border: rgba(232, 184, 93, 0.32);
+  --sev-low: #82B7E8;
+  --sev-low-bg: rgba(130, 183, 232, 0.16);
+  --sev-low-border: rgba(130, 183, 232, 0.32);
+  --sev-info: #9AADC2;
+  --sev-info-bg: rgba(154, 173, 194, 0.14);
+  --sev-info-border: rgba(154, 173, 194, 0.25);
+
+  --status-success: #3ECF9E;
+  --status-success-bg: rgba(21, 150, 106, 0.18);
+  --status-success-border: rgba(62, 207, 158, 0.3);
+  --status-warning: #E8B85D;
+  --status-danger: #F58F96;
+  --chart-grid: #22354A;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-app);
+  background-image: radial-gradient(ellipse 80% 45% at 50% -10%, var(--frost-glow), transparent 70%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Frostline Typography Hierarchy */
+.fl-page-title {
+  font-size: clamp(1.65rem, 2.1vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.fl-section-title {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.fl-card-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.fl-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.fl-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+@layer components {
+  /* Surfaces & Cards */
+  .ss-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 150ms ease, box-shadow 180ms ease;
+  }
+
+  .ss-card-interactive:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .ss-card-subtle {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+  }
+
+  /* Controlled Frost Styling for Auth / Search / Selected Scan Controls */
+  .fl-frost-surface {
+    background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-secondary) 100%);
+    border: 1px solid var(--border-frost);
+    box-shadow: var(--shadow-frost);
+  }
+
+  /* Inputs & Buttons */
+  .ss-input {
+    width: 100%;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 0.52rem 0.75rem;
+    font-size: 13.5px;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  }
+
+  .ss-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .ss-input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .ss-btn-primary {
+    background-color: var(--accent-primary);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 0.52rem 0.95rem;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: background-color 140ms ease, transform 80ms ease, box-shadow 140ms ease, opacity 140ms ease;
+  }
+
+  .dark .ss-btn-primary {
+    color: #091321;
+    font-weight: 600;
+  }
+
+  .ss-btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-primary-hover);
+    box-shadow: 0 2px 10px var(--frost-glow);
+  }
+
+  .ss-btn-primary:active:not(:disabled) {
+    transform: translateY(0.5px);
+  }
+
+  .ss-btn-primary:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .ss-btn-secondary {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 0.52rem 0.95rem;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 80ms ease;
+  }
+
+  .ss-btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-frost);
+  }
+
+  .ss-btn-secondary:active:not(:disabled) {
+    transform: translateY(0.5px);
+  }
+
+  .ss-btn-secondary:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+}
+
+/* Signature Frosted Composer Effect */
+.fl-composer {
+  position: relative;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-secondary) 160%);
+  border: 1px solid var(--border-frost);
+  box-shadow: var(--shadow-frost);
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+  overflow: visible;
+}
+
+.fl-composer:hover,
+.fl-composer:focus-within {
+  border-color: var(--accent-ice);
+  box-shadow: var(--shadow-frost-hover);
+}
+
+.fl-composer-snow-cap {
+  position: absolute;
+  top: -3px;
+  left: 14px;
+  width: calc(100% - 28px);
+  height: 10px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fl-composer-crystals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+@keyframes fl-snow-drift {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(3px) translateX(2px);
+    opacity: 0.85;
+  }
+}
+
+.fl-snow-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--accent-frost);
+  box-shadow: 0 0 4px var(--accent-ice);
+  animation: fl-snow-drift 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Skeleton Loader */
+@keyframes fl-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.fl-skeleton {
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-surface) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: fl-shimmer 1.6s infinite linear;
+  border-radius: 6px;
+}
+
+/* Table & Focus Accessibility */
+.fl-table-row {
+  transition: background-color 110ms ease;
+}
+
+.fl-table-row:hover {
+  background-color: var(--bg-secondary);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-snow-particle,
+  .fl-skeleton,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

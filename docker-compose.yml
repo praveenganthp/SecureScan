@@ -1,0 +1,131 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: securescan-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-securescan}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-securescan_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-securescan}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-securescan}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: securescan-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:2.17.1
+    container_name: securescan-zap
+    command: >
+      zap.sh -daemon -host 0.0.0.0 -port 8090
+      -config api.addrs.addr.name=.*
+      -config api.addrs.addr.regex=true
+      -config api.key=${ZAP_API_KEY:-securescan-zap-key}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -H 'X-ZAP-API-Key: ${ZAP_API_KEY:-securescan-zap-key}' http://127.0.0.1:8090/JSON/core/view/version/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "8090:8090"
+    networks:
+      - securescan_scanner_net
+      - securescan_internal
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: "2.0"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+    container_name: securescan-backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-securescan}:${POSTGRES_PASSWORD:-securescan_change_me}@postgres:5432/${POSTGRES_DB:-securescan}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      ZAP_BASE_URL: http://zap:8090
+      ZAP_API_KEY: ${ZAP_API_KEY:-securescan-zap-key}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - securescan_internal
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+    container_name: securescan-worker
+    command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=2
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-securescan}:${POSTGRES_PASSWORD:-securescan_change_me}@postgres:5432/${POSTGRES_DB:-securescan}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      ZAP_BASE_URL: http://zap:8090
+      ZAP_API_KEY: ${ZAP_API_KEY:-securescan-zap-key}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      zap:
+        condition: service_started
+    networks:
+      - securescan_internal
+      - securescan_scanner_net
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: "2.0"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../infrastructure/docker/frontend.Dockerfile
+    container_name: securescan-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - securescan_internal
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  securescan_internal:
+    driver: bridge
+  securescan_scanner_net:
+    driver: bridge
